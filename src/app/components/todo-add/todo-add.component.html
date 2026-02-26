@@ -1,0 +1,35 @@
+<div class="content">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="title">Todo Ekle</h5>
+            </div>
+            <div class="card-body">
+                <form [formGroup]="todoAddForm">
+                    <label for="userId"><b>Todo User ID</b></label>
+                    <div class="form-group mb-3">
+                        <input type="number" id="userId" formControlName="userId" class="form-control" placeholder="User ID" />
+                    </div>
+
+                    <label for="id"><b>Todo ID</b></label>
+                    <div class="form-group mb-3">
+                        <input type="number" id="id" formControlName="id" class="form-control" placeholder="Todo ID" />
+                    </div>
+
+                    <label for="title"><b>Todo Title</b></label>
+                    <div class="form-group mb-3">
+                        <input type="text" id="title" formControlName="title" class="form-control" placeholder="Todo Başlığı" />
+                    </div>
+
+                    <label for="completed"><b>Todo Completed</b></label>
+                    <div class="form-group mb-3">
+                        <input type="text" id="completed" formControlName="completed" class="form-control" placeholder="Tamamlandı mı? (true or false)" />
+                    </div>
+                </form>
+            </div>
+            <div class="card-footer">
+                <button class="btn btn-fill btn-primary" (click)="add()">Ekle</button>
+            </div>
+        </div>
+    </div>
+</div>

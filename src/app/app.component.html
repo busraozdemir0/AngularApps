@@ -1,0 +1,31 @@
+<!-- Bu html kendi componentindeki tüm değişkenleri tanır -->
+
+<!--Welcome to {{title}} --><!--bu şekilde süslü parantezler içerisinde yazdığımızda app.component.ts'deki title: string ifadesine atanmış olan değeri yazar -->
+<!-- <br>
+ Hello {{user}}
+<br>
+Ürün: {{product1.productName}}
+<br>
+<ul>  -->
+<!-- ngFor: Directive denir. O an bulunduğu satırı tekrarlar. let product of products: Bildiğimiz foreach döngüsü gibidir -->
+<!-- products'daki her bir elemanı product olarak isimlendirdik -->
+<!-- <li *ngFor="let product of products">{{product.productName}}</li> 
+</ul>  -->
+
+<div class="container">
+  <app-navi></app-navi>
+
+  <div class="row">
+    <div class="col-md-3">
+      <!-- <app-category /> -->
+      <app-user />
+    </div>
+    <div class="col-md-9">
+      <!-- <app-todo /> -->
+       <!-- standart olmasını istemediğin sürekli değişecek yerleri router-outlet ile belirleyebiliriz -->
+      <router-outlet />
+    </div>
+  </div>
+
+  
+</div>

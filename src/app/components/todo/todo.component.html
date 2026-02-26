@@ -1,0 +1,36 @@
+<!-- dataLoaded==false ise bu div'i göster -->
+<div *ngIf="dataLoaded==false" class="spinner-border text-info" role="status">
+    <span class="visually-hidden">Loading...</span>
+</div>
+
+<div class="mb-3">
+  <label for="filterText" class="form-label">Todo Ara</label>
+        <!-- [(ngModel)]="filterText" componentte filterText diye bir şey var sen ona bağlan demek -->
+  <input type="text" [(ngModel)]="filterText" class="form-control" id="filterText" placeholder="Arama ifadesi giriniz...">
+</div>
+<div *ngIf="filterText" class="alert alert-success">
+    {{filterText}} aradınız..
+</div>
+
+<table *ngIf="dataLoaded==true" class="table table-hover">
+    <thead>
+        <tr>
+            <th>User ID</th>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Id kdv hesaplama</th> <!-- Id üzerinden pipe kullanarak kdv hesabı yapıldı (elimizde ürün listesi ve fiyatları olmadığı için)-->
+            <th>Completed</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody *ngFor="let todo of todos | filterPipe:filterText">
+        <tr>
+            <td>{{todo.userId}}</td>
+            <td>{{todo.id}}</td>
+            <td>{{todo.title |uppercase}}</td> <!-- |uppercase bir pipe'dır. Ve title için tüm yazılanları büyük harfe çevirir-->
+            <td>{{todo.id |vatAdded:10 | currency }}</td> <!-- |vatAdded:10 parametreli pipe (rate: 10 göndermiş olduk) currency yazarak da bu kolonun para biriminde gelmesini istediğimizi belirttik-->
+            <td>{{todo.completed}}</td>
+            <td><button (click)="addToCart(todo)" type="button" class="btn btn-success">+Sepet</button></td>
+        </tr>
+    </tbody>
+</table>

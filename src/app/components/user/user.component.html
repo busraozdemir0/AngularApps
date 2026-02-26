@@ -1,0 +1,11 @@
+<ul class="list-group">
+  <li routerLink = "/todos" [class]="getAllUserClass()">Tüm Todolar</li>
+
+  <li (click)="setCurrentUser(user)" 
+  routerLink = "/todos/user/{{user.id}}" 
+  *ngFor="let user of users" 
+  [class]="getCurrentUserClass(user)">{{user.name}}</li>
+</ul>
+
+<!-- currentUser varsa gösterecek -->
+<h6 class="mt-3" *ngIf="currentUser">{{currentUser.name}} seçtiniz...</h6>
